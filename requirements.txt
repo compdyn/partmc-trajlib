@@ -1,0 +1,14 @@
+# figures (make_figures.sh)
+numpy
+scipy
+pandas
+matplotlib
+# simulations and data preparation
+netCDF4
+h5py
+pyarrow
+numba
+lz4
+scikit-learn
+# tests
+pytest

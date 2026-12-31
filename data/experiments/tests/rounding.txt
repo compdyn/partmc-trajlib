@@ -1,0 +1,58 @@
+Rounding test of the release (experiments/rounding_test.py): 60 parcels of the library, the
+"release" rows are exactly the rounding of scenlib.release (float32, 16 mantissa bits, no flush).
+
+463 end-of-segment states from 60 parcels; mean particles 9305
+
+sizes (HDF5, gzip 6 + shuffle; num_conc and gas float32 unrounded in all)
+  f32            438.8 kB/state (mass  409.5)  option A =   203 GB
+  f32_fl         428.1 kB/state (mass  398.9)  option A =   198 GB
+  f32_b16        337.7 kB/state (mass  308.4)  option A =   156 GB
+  f32_b14        296.9 kB/state (mass  267.6)  option A =   137 GB
+  f32_fl_b16     329.8 kB/state (mass  300.5)  option A =   152 GB
+  f32_fl_b14     289.9 kB/state (mass  260.6)  option A =   134 GB
+  f32_fl_b12     266.3 kB/state (mass  237.0)  option A =   123 GB
+  f32_fl_b10     244.2 kB/state (mass  214.9)  option A =   113 GB
+  f32_fl_b8      207.7 kB/state (mass  178.4)  option A =    96 GB
+
+per particle and species, against the double-precision original
+  species  share of particles  share of those  max share of the  max relative error of a single entry
+           holding it          zeroed by flush species' mass in    float32  b16      b14      b12      b10
+                                               a state lost to flush
+  SO4         1.000             1.01e-04       3.30e-07         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  NO3         0.700             4.90e-02       1.00e+00         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  Cl          0.677             7.47e-02       1.00e+00         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  NH4         0.906             1.33e-02       2.63e-05         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  MSA         0.879             1.66e-01       1.00e+00         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  ARO1        0.865             1.89e-02       2.15e-04         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  ARO2        0.865             5.75e-02       7.47e-02         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  ALK1        0.865             1.41e-02       9.54e-04         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  OLE1        0.865             1.71e-02       2.68e-03         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  API1        0.865             3.26e-02       4.65e-03         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  API2        0.830             6.70e-02       5.20e-01         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  LIM1        0.865             3.07e-02       5.18e-03         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  LIM2        0.830             8.05e-02       5.73e-01         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  CO3         0.046             1.17e-01       1.00e+00         5.9e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  Na          0.280             6.67e-03       4.36e-07         6.0e-08  7.7e-06  3.0e-05  1.2e-04  4.9e-04
+  Ca          0.296             8.45e-02       1.16e-04         5.9e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  OIN         0.254             2.93e-01       1.00e+00         5.9e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  OC          0.741             9.76e-03       3.20e-06         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+  BC          0.287             8.48e-02       1.91e-04         6.0e-08  7.7e-06  3.0e-05  1.2e-04  4.9e-04
+  H2O         0.687             8.80e-04       5.85e-08         6.0e-08  7.7e-06  3.1e-05  1.2e-04  4.9e-04
+
+derived quantities: max over particles of |relative change| (particles with that quantity > 0)
+  release      particle: D 2.5e-06  kappa 1.2e-05  sc 3.8e-06   particles changing CCN(0.3%) class: 0 of 4308280
+               state:    CCN_0.1% 0.0e+00  CCN_0.3% 0.0e+00  CCN_1% 2.4e-04  N_dust>0 6.1e-01  N_BC>0 8.7e-03  INP_-15C 3.7e-06  INP_-25C 3.8e-06  PM1 7.3e-07  kappa_mean>50nm 3.8e-07  dust_mass 2.7e-06
+  f32          particle: D 1.9e-08  kappa 8.8e-08  sc 2.9e-08   particles changing CCN(0.3%) class: 0 of 4308280
+               state:    CCN_0.1% 0.0e+00  CCN_0.3% 0.0e+00  CCN_1% 0.0e+00  N_dust>0 6.1e-01  N_BC>0 8.7e-03  INP_-15C 2.2e-08  INP_-25C 2.2e-08  PM1 6.0e-09  kappa_mean>50nm 2.1e-09  dust_mass 2.2e-08
+  f32_b16      particle: D 2.5e-06  kappa 1.2e-05  sc 3.8e-06   particles changing CCN(0.3%) class: 0 of 4308280
+               state:    CCN_0.1% 0.0e+00  CCN_0.3% 0.0e+00  CCN_1% 2.4e-04  N_dust>0 6.3e-01  N_BC>0 1.3e-02  INP_-15C 3.7e-06  INP_-25C 3.8e-06  PM1 9.3e-07  kappa_mean>50nm 3.6e-07  dust_mass 2.7e-06
+  f32_fl       particle: D 4.1e-06  kappa 2.2e-03  sc 1.1e-03   particles changing CCN(0.3%) class: 0 of 4308280
+               state:    CCN_0.1% 0.0e+00  CCN_0.3% 0.0e+00  CCN_1% 8.1e-05  N_dust>0 9.5e-01  N_BC>0 3.9e-01  INP_-15C 1.2e-04  INP_-25C 1.2e-04  PM1 9.4e-07  kappa_mean>50nm 3.1e-07  dust_mass 3.1e-06
+  f32_fl_b16   particle: D 4.5e-06  kappa 2.2e-03  sc 1.1e-03   particles changing CCN(0.3%) class: 0 of 4308280
+               state:    CCN_0.1% 0.0e+00  CCN_0.3% 0.0e+00  CCN_1% 2.4e-04  N_dust>0 9.5e-01  N_BC>0 3.9e-01  INP_-15C 1.3e-04  INP_-25C 1.3e-04  PM1 9.8e-07  kappa_mean>50nm 3.6e-07  dust_mass 3.5e-06
+  f32_fl_b14   particle: D 1.0e-05  kappa 2.2e-03  sc 1.1e-03   particles changing CCN(0.3%) class: 2 of 4308280
+               state:    CCN_0.1% 2.2e-03  CCN_0.3% 1.2e-03  CCN_1% 2.4e-04  N_dust>0 9.5e-01  N_BC>0 3.9e-01  INP_-15C 1.2e-04  INP_-25C 1.2e-04  PM1 2.1e-06  kappa_mean>50nm 7.2e-05  dust_mass 1.9e-05
+  f32_fl_b12   particle: D 4.0e-05  kappa 2.2e-03  sc 1.1e-03   particles changing CCN(0.3%) class: 2 of 4308280
+               state:    CCN_0.1% 1.9e-03  CCN_0.3% 8.6e-04  CCN_1% 8.6e-04  N_dust>0 9.5e-01  N_BC>0 3.9e-01  INP_-15C 1.2e-04  INP_-25C 1.2e-04  PM1 1.2e-03  kappa_mean>50nm 1.4e-04  dust_mass 6.7e-05
+  f32_fl_b10   particle: D 1.6e-04  kappa 2.5e-03  sc 1.1e-03   particles changing CCN(0.3%) class: 23 of 4308280
+               state:    CCN_0.1% 2.4e-03  CCN_0.3% 2.5e-03  CCN_1% 8.6e-04  N_dust>0 9.5e-01  N_BC>0 3.9e-01  INP_-15C 1.4e-04  INP_-25C 1.4e-04  PM1 8.7e-04  kappa_mean>50nm 1.3e-03  dust_mass 1.8e-04

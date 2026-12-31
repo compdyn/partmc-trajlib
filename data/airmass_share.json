@@ -1,0 +1,26 @@
+{
+ "classes": [
+  "urban",
+  "polluted_continental",
+  "forest",
+  "biomass_burning",
+  "marine",
+  "coastal_shipping",
+  "dust",
+  "polar",
+  "free_troposphere"
+ ],
+ "arrival_share": [
+  0.00092,
+  0.0186,
+  0.07143,
+  0.0058,
+  0.19614,
+  0.04316,
+  0.01741,
+  0.0134,
+  0.63314
+ ],
+ "n_trajectories": 100000,
+ "n_supplement": 22116
+}
