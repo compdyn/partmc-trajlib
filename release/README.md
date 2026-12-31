@@ -221,7 +221,8 @@ atmospheric averages.
 
 ## Provenance and license
 
-Code: <https://github.com/compdyn/partmc-trajlib>, with the exact sources of PartMC and MOSAIC in
+Data: <https://doi.org/10.5281/zenodo.25822263>. Cite this DOI and the paper that describes the library.
+Code: <https://github.com/compdyn/partmc-trajlib>, archived at <https://doi.org/10.5281/zenodo.25822265>, with the exact sources of PartMC and MOSAIC in
 `model/`, the settings of the scenarios in `scenlib/recipe.py`, and the program that wrote these
 files in `scenlib/release.py`. The simulations ran on 17–18 December 2026 on Perlmutter (NERSC).
 License: CC BY 4.0.

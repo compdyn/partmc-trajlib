@@ -6,7 +6,7 @@ This repository holds the code, the model sources and the reduced data of the pa
 
 PartMC-TrajLib is a library of aerosol populations in which every computational particle has its own composition. The
 populations are simulated with the box model PartMC-MOSAIC along back-trajectories from the ERA5 reanalysis. The
-library itself (48 HDF5 files, 128 GB) is in a separate data archive, which the paper cites. To use it, start with
+library itself (48 HDF5 files, 128 GB) is at <https://doi.org/10.5281/zenodo.25822263>. To use it, start with
 [release/README.md](release/README.md) and the reader [release/read_trajlib.py](release/read_trajlib.py), which are
 also in the archive.
 
