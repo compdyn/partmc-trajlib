@@ -254,10 +254,10 @@ uncovered (release, 2x) air 0.02935953006199102 ; inorganic > 0.97: 0.5481013621
    N_ait    median 201 -> 219; median ratio per state 1.112
    N_acc    median 107 -> 76.8; median ratio per state 0.760
             share of the excess at 650-750 hPa that this ratio removes 0.77
-   nr_mass  median 0.478 -> 0.378; median ratio per state 0.866
-            share of the excess at 650-750 hPa that this ratio removes 0.25
+   nr_mass  median 0.45 -> 0.356; median ratio per state 0.856
+            share of the excess at 650-750 hPa that this ratio removes 0.27
    N_gt250  median 7.05 -> 5.79; median ratio per state 0.957
-   nr_mass  with 0.7 times the diameter of the prescribed accumulation modes: median 0.478 -> 0.39; median ratio per state 0.909
+   nr_mass  with 0.7 times the diameter of the prescribed accumulation modes: median 0.45 -> 0.373; median ratio per state 0.913
    N_gt250  with 0.7 times the diameter of the prescribed accumulation modes: median 7.05 -> 6.18; median ratio per state 0.852
  library states with a BC core in more than 0.25 of the particles > 100 nm: median kappa 0.093 (1760 states of the sample)
  SGP      | dip ARM 0.78 lib 0.602 | ait_acc ARM 1.6 lib 0.901 | bc_frac_pm1 ARM 0.0241 lib 0.0407 | org_frac_nr ARM 0.649 lib 0.683 | N_ait ARM 1.6e+03 lib 463 | N_acc500 ARM 964 lib 417 | kappa_ccn02 ARM 0.24 lib 0.123 | share ait>acc ARM 0.72 lib 0.47 | share dip<0.7 ARM 0.33 lib 0.62 | share dip2<0.7 ARM 0.05 lib 0.21 | nr_mass ARM 5.17 lib 3.22
